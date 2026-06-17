@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arya | Portfolio</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+Arya
+</div>
+
+
+<nav>
+
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+
+
+<section class="hero">
+
+
+<div class="hero-text">
+
+
+<h1>
+Hello, I'm Arya .
+</h1>
+
+
+<p class="intro">
+
+Computer Science Engineering Student<br>
+
+AI • Data Analytics • Full Stack Development<br>
+
+DSA • DBMS • Machine Learning
+
+</p>
+
+
+<a href="#about" class="btn">
+Explore
+</a>
+
+
+</div>
+
+
+
+<div class="hero-image">
+
+<img src="aryapathak.jpeg" alt="Arya">
+
+</div>
+
+
+</section>
+
+
+
+
+<section id="about" class="section">
+
+
+<h2>
+About Me
+</h2>
+
+
+<p>
+
+I am a Computer Science Engineering student with a strong interest in
+Artificial Intelligence, Data Structures & Algorithms,
+Database Management Systems, and Data Analytics.
+I enjoy learning new technologies and building projects
+that solve real-world problems.
+
+</p>
+
+
+</section>
+
+
+
+
+
+<section id="skills" class="section">
+
+
+<h2>
+Skills & Interests
+</h2>
+
+
+
+<div class="skills">
+
+
+<div class="card">
+Artificial Intelligence
+</div>
+
+
+<div class="card">
+Machine Learning
+</div>
+
+
+<div class="card">
+Data Structures & Algorithms
+</div>
+
+
+<div class="card">
+DBMS
+</div>
+
+
+<div class="card">
+SQL / MySQL
+</div>
+
+
+<div class="card">
+Power BI
+</div>
+
+
+<div class="card">
+Microsoft Excel
+</div>
+
+
+<div class="card">
+Python
+</div>
+
+
+<div class="card">
+HTML & CSS
+</div>
+
+
+<div class="card">
+Full Stack Development
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section id="contact" class="section">
+
+
+<h2>
+Contact
+</h2>
+
+
+<p>
+Email: aryapathak2007@gmail.com
+</p>
+
+
+<p>
+LinkedIn: linkedin.com/in/arya-pathak-7b955537a
+</p>
+
+
+<p>
+GitHub: github.com/AryaPathak20
+</p>
+
+
+
+<form id="contactForm">
+
+
+<input 
+type="text" 
+id="name"
+placeholder="Name"
+required>
+
+
+<input 
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+
+
+<textarea 
+id="message"
+placeholder="Message">
+</textarea>
+
+
+<button type="submit">
+Send
+</button>
+
+
+</form>
+
+
+</section>
+
+
+
+
+
+<footer>
+
+<p>
+© 2026 Arya Pathak. All Rights Reserved.
+</p>
+
+</footer>
+<script>
+
+document.getElementById("contactForm")
+.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    alert("Form Submitted");
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+    };
+
+    console.log("Sending:", data);
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/contact",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            }
+        );
+
+        console.log("Response Status:", response.status);
+
+        const result = await response.json();
+
+        console.log("Server Response:", result);
+
+        alert(result.message);
+
+    } catch (error) {
+
+        console.error("Fetch Error:", error);
+
+        alert("Error connecting to backend. Check Console (F12).");
+
+    }
+
+});
+
+</script>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
